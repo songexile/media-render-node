@@ -1,0 +1,13 @@
+# default: the neutral engine look. No taste opinions: no people/neon boost, no skyline penalty, no theme
+# hints. Mechanical defaults only. Used when a project has no `style:` and no --style is given.
+description: neutral defaults, no taste opinions
+fit: blur            # historical default: whole photo over a blurred fill
+motion: none         # stills stay still (Ken Burns is opt-in)
+captions: false
+cut_mode: beats
+hook:
+  text_style: normal # hook TEXT is never set by a style, only by --hook-text / hook_text:
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1

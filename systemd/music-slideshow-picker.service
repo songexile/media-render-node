@@ -1,0 +1,24 @@
+[Unit]
+Description=music_slideshow LAN review picker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/music_slideshow
+Environment=PYTHONUNBUFFERED=1
+Environment=MS_PICKER_HOST=127.0.0.1
+# Optional: Environment=MS_PICKER_TOKEN=...
+# Bind a Tailscale or LAN address only when needed:
+# Environment=MS_PICKER_HOST=100.x.y.z
+ExecStart=%h/music_slideshow/.venv/bin/python -m music_slideshow clips picker --host ${MS_PICKER_HOST} --port 8765
+Restart=on-failure
+RestartSec=5
+MemoryMax=512M
+CPUQuota=100%
+Nice=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

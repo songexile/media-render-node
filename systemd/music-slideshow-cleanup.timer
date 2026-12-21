@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily music_slideshow output retention cleanup
+
+[Timer]
+OnCalendar=*-*-* 16:30:00 UTC
+Persistent=true
+Unit=music-slideshow-cleanup.service
+
+[Install]
+WantedBy=timers.target

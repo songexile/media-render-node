@@ -1,0 +1,6 @@
+# MC-27 always-ready queue (queue fill / queue status). target is clamped to min..max.
+target: 4
+min: 3
+max: 5
+song: audio/demo_song.mp3   # the current song (song_id = file stem); change when a new song is promoted
+preview: false

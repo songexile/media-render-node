@@ -1,0 +1,11 @@
+[Unit]
+Description=music_slideshow out/ retention cleanup
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/music_slideshow
+ExecStart=/bin/bash %h/music_slideshow/scripts/cleanup_out.sh
+MemoryMax=256M
+CPUQuota=50%
+Nice=15
+NoNewPrivileges=true

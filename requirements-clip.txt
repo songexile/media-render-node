@@ -1,0 +1,7 @@
+# CLIP scoring for `discover` (heavy; not needed for render/make or tests).
+# Do not `pip install -r` this file alone from PyPI: open_clip will pull a
+# default torchvision that mismatches a CPU torch. Use scripts/install_ubuntu.sh
+# or the Dockerfile, which install torch and torchvision together from
+# https://download.pytorch.org/whl/cpu first.
+torch
+open_clip_torch

@@ -1,0 +1,8 @@
+# MC-34 clip-led reel settings (formats render / themes / queue fill). Edit freely; no code changes.
+# CLI flags win over this file: --cut-beats, --build-drop-cut-beats, --min-clip-share, --min-moment-gap.
+cut_beats: 2                 # shot 1 = exactly one beat, then a cut on every beat that is a multiple of N (0,1,2,4,6..); 1 = old every-beat plan
+build_drop_cut_beats: 2      # `build`: after the drop a cut every N beats (before the drop: sparse 4-beat cuts, unchanged)
+min_clip_share: 0.8          # planned footage share of the reel's time must reach this, else fall back (0 = no floor)
+floor_fallback_formats: [longshot, loop]   # (1) formats with fewer shots tried first, in this order, same niche
+floor_max_niches: 6          # (2) at most this many other UNPAUSED niches tried (most footage supply first)
+min_moment_gap_s: 2.0        # several non-overlapping segments of one long approved clip, at least this far apart

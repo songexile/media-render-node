@@ -1,0 +1,37 @@
+# dark_gym: dark gym / weights-room look (moody, people training, no empty rooms).
+description: dark gym / weights-room look
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [gym_aesthetic]
+opener:
+  image_scale: 0.08
+  # Extra CLIP groups (probability mass on positive vs all prompts). Image flags for them are written by
+  # `library backfill-flags`; clips use `setting:gym` from `library clips scan`.
+  groups:
+    dark_gym:
+      positive: ["a dark moody gym with people lifting weights", "a person training in a dim weights room", "a gym mirror selfie in low light"]
+      negative: ["a bright sunny outdoor scene", "an empty street", "a city skyline", "a photo of a car", "a bright office"]
+    empty_room:
+      positive: ["an empty gym room with nobody in it", "an empty room with bare walls"]
+      negative: ["a person training in a gym", "people lifting weights", "a crowd in a gym"]
+    equipment_only:
+      positive: ["a close-up of gym equipment only with no people", "a product shot of dumbbells or a machine"]
+      negative: ["a person training in a gym", "people lifting weights", "a gym mirror selfie"]
+  rank:
+    people: 1.0
+    motion: 1.2
+    dark_gym: 0.8
+    "setting:gym": 0.8
+  penalise:
+    empty_skyline: 1.0
+    empty_room: 0.8
+    equipment_only: 0.8
+    static: 0.8

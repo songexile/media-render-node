@@ -1,0 +1,30 @@
+# CPU-only. Example (a song in ./audio, two styles, two variants each, your own hook lines):
+#   docker compose run --rm app python -m music_slideshow make-song audio/song.mp3 \
+#       --styles nomad_night,dark_gym --variants 2 \
+#       --hook-text-for nomad_night="your line" --hook-text-for dark_gym="your other line"
+# Fresh server: clone, import-data, then `docker compose build` (or scripts/install_ubuntu.sh instead).
+#   docker compose run --rm app python -m music_slideshow import-data /app/data/music_slideshow_data.tar.gz
+services:
+  app:
+    build: .
+    image: music_slideshow:cpu
+    working_dir: /app
+    # files written to the mounted folders belong to you, not root
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./media:/app/media
+      - ./projects:/app/projects
+      - ./out:/app/out
+      - ./library:/app/library
+      - ./styles:/app/styles
+      - ./audio:/app/audio
+      - ./data:/app/data # put export-data tarballs here for import-data
+      - cache:/cache # CLIP weights etc.: downloaded once
+    # optional: SERPAPI_KEY only (discover --live). Never needed to render. Needs compose >= 2.24 to be optional.
+    env_file:
+      - path: .env
+        required: false
+    command: ["python", "-m", "music_slideshow", "--help"]
+
+volumes:
+  cache:

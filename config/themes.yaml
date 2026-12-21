@@ -1,0 +1,230 @@
+# One theme per clip. `prompts` are CLIP text prompts; `reference_images` (optional, paths
+# relative to the repo root) are extra visual anchors. Add/rename freely (see QUESTIONS.md).
+themes:
+  night_city:
+    # keywords seed `queries suggest` for themes with few keeps
+    keywords: ["skytrain night","river skyline night","neon street night","long exposure city"]
+    prompts:
+      - "a long exposure photo of a city at night with orange and cyan lights"
+      - "a skytrain or elevated railway at blue hour, amateur photo"
+      - "a night skyline over a river, low resolution digital camera photo"
+      - "neon signs and street lights at night in Bangkok"
+    reference_images:
+      - references/bangkok_skytrain_night.jpg
+      - references/bangkok_river_night_thumb.jpg
+  nomad_travel:
+    # keywords seed `queries suggest` for themes with few keeps
+    keywords: ["scooters street","tuk tuk","buddha statue monks","night market","guesthouse room"]
+    prompts:
+      - "a tourist holiday snapshot in South-East Asia taken with a compact digital camera and flash"
+      - "scooters and tuk-tuks on a street in Bali or Bangkok at night"
+      - "a Buddha statue or temple with monks, amateur travel photo"
+      - "a guesthouse room or night market, backpacker photo from 2007"
+    reference_images:
+      - references/bali_scooters_flash.jpg
+  hustler_tech:
+    # keywords seed `queries suggest` for themes with few keeps
+    keywords: ["compaq laptop bed","linksys router cables","windows xp desktop","crt monitor room","dell laptop desk","old forum screenshot"]
+    prompts:
+      - "an old Compaq or Dell laptop on a bed or desk, overexposed amateur photo"
+      - "a Linksys router and cables, 2000s home office"
+      - "a screenshot of a Windows XP desktop or an old blog or forum"
+      - "a CRT monitor in a cheap room, low resolution photo"
+    reference_images:
+      - references/compaq_laptop_router_bed.jpg
+  boy_racer:
+    # keywords seed `queries suggest` for themes with few keeps
+    keywords: ["s13 silvia gold wheels","s14 silvia driveway","lowered jdm car","car meet","modified civic"]
+    prompts:
+      - "a Nissan Silvia S13 or S14 with gold multi-spoke wheels, driveway photo"
+      - "a lowered Japanese sports car, boy racer car meet photo from the 2000s"
+      - "a tilted low-angle photo of a modified car"
+    reference_images:
+      - references/boyracer_s14_gold_wheels.jpg
+  cold_east:
+    # keywords seed `queries suggest` for themes with few keeps
+    keywords: ["siberia apartment block winter","khrushchevka","snowy russian town street","post soviet courtyard","novosibirsk winter"]
+    prompts:
+      - "a grey post-Soviet apartment block in Siberia in winter, amateur photo"
+      - "a snowy Russian small-town street with old cars, digital camera photo"
+      - "a lonely suburban street under an overcast sky, 2000s snapshot"
+  gym_aesthetic:
+    paused: true  # niches pause (user); undo: niches unpause gym
+    # approved sixth theme (user, 2026-11-24); no library images yet. keywords seed `queries suggest`.
+    keywords: ["gym mirror selfie","locker room mirror","bodybuilding gym 2010","dark gym","nightclub dance floor"]
+    prompts:
+      - "a dark moody gym with heavy weights and dim lighting, amateur photo"
+      - "a shirtless mirror selfie in a gym, low resolution phone photo"
+      - "a locker room or gym changing room, flash photo from around 2010"
+      - "a 2010s aesthetic bodybuilding photo, lifting in a gym"
+      - "a club at night with dark lighting and a crowd, amateur photo"
+  neon_rain_city:
+    # MC-33 niche (user-approved 2026-12-05): rainy neon streets at night, compact-camera flash, wet reflections,
+    # pre-2013 point-and-shoot look. No keeps yet: review sheets fall back to `exemplar_themes` keeps for the
+    # exemplar tie-break and rank best-first with the taste scorer (`taste` in config/scoring.yaml).
+    keywords: ["rainy neon street","wet street night","tokyo alley rain","umbrella crowd neon","taxi rain night","puddle reflection neon"]
+    exemplar_themes: [night_city, lonely_2011]
+    prompts:
+      - "a rainy city street at night with neon signs reflected on the wet pavement, amateur photo"
+      - "a narrow Tokyo or Hong Kong alley in the rain at night, compact digital camera photo"
+      - "a wet street at night lit by an on-camera flash, raindrops and puddles, 2000s snapshot"
+      - "people with umbrellas under glowing shop signs on a rainy night, low resolution photo"
+  # MC-33b niches (user-approved 2026-12-05). DELIBERATE LOOK: polished mid-2000s desktop wallpaper (Frutiger Aero /
+  # Windows XP "Bliss" / Vista era): saturated colour, clean composition, glossy HDR. NOT lo-fi compact-camera photos.
+  aero_nature:
+    keywords: ["green hills blue sky wallpaper","tropical beach wallpaper","waterfall forest wallpaper","turquoise lagoon wallpaper","sunlit meadow wallpaper"]
+    prompts:
+      - "a saturated desktop wallpaper of rolling green hills under a bright blue sky with white clouds"
+      - "a glossy tropical beach wallpaper with turquoise water, white sand and palm trees"
+      - "an HDR wallpaper of a waterfall in a lush green forest with sun rays"
+      - "a polished Windows Vista style nature wallpaper with vivid colours and lens flare"
+  aero_city:
+    keywords: ["city skyline night wallpaper","skyscrapers blue sky reflection","bridge city lights wallpaper","glass towers wallpaper","harbour skyline wallpaper"]
+    prompts:
+      - "a clean city skyline at night desktop wallpaper with glowing lights reflected in water"
+      - "glossy glass skyscrapers reflecting a bright blue sky, saturated wallpaper"
+      - "an HDR wallpaper of a lit-up bridge over a river with a city skyline behind"
+      - "a polished 2000s desktop wallpaper of a modern city with vivid colours and lens flare"
+
+# MC-32 footage vibes: the CLOSED tag vocabulary of the shot pool (media/shots/index.json). Image themes above
+# are unchanged; a vibe's `images` = the library themes used as still FILLER in clip-led renders when the vibe
+# has too few tagged shots. `hints` = words in the SOURCE file name (a hint, never truth: +hint bonus only).
+# `night: true` = dark footage gets a small bonus, bright daylight a small penalty. `aliases` are accepted in
+# Telegram / picker commands (gym_aesthetic -> gym ...). Add a vibe here = it appears in the picker and `tg msg`.
+vibes:
+  night_drive:
+    night: true
+    images: [night_city, boy_racer]
+    aliases: [drive, night_ride]
+    hints: [drive, driving, ride, motorbike, motor bike, cyclecam, pov, dashcam, timelapse driving, back of]
+    prompts:
+      - "driving through a city at night, view from a car with street lights streaking past"
+      - "a night road seen from a dashboard camera with headlights and red tail lights"
+      - "a point of view motorbike ride through traffic at night"
+  jdm:
+    images: [boy_racer]
+    aliases: [japanese_cars]
+    hints: [skyline, gtr, gt-r, r32, r34, ae86, civic, eg6, honda, nissan, silvia, touge, jdm, "峠"]
+    prompts:
+      - "a Japanese sports car like a Nissan Skyline, Silvia or Honda Civic"
+      - "a Japanese car drifting on a mountain pass road"
+      - "a modified Japanese tuner car, amateur video from the 2000s"
+  street_racing:
+    night: true
+    images: [boy_racer, night_city]
+    aliases: [racing, street_race]
+    hints: [racing, race, kanjo, burnout, battle, drag, nos, top speed, skid, street racing]
+    prompts:
+      - "cars racing each other on a public street"
+      - "a car doing a burnout with thick tyre smoke"
+      - "a street race at night with people watching on the roadside"
+  boy_racer:
+    images: [boy_racer]
+    aliases: [boyracer]
+    hints: [commodore, vt ss, amg, burnout, skid, new zealand, nz]
+    prompts:
+      - "a modified car with a loud exhaust in a car park at a car meet"
+      - "a lowered car doing a skid on a suburban road, shaky amateur video"
+  gym:
+    paused: true  # niches pause (user); undo: niches unpause gym
+    images: [gym_aesthetic]
+    aliases: [gym_aesthetic, lifting, fitness]
+    hints: [gym, skywalker, zyzz, ronnie coleman, fitness, motivation, transformation, bodybuilding, steroids, back day, sharky, aesthetic]
+    prompts:
+      - "people lifting heavy weights in a gym"
+      - "a bodybuilder flexing his muscles"
+      - "a shirtless muscular man posing in front of a mirror"
+  travel:
+    images: [nomad_travel]
+    aliases: [nomad_travel, nomad, backpacking]
+    hints: [saigon, ho chi minh, hanoi, vietnam, phnom penh, cambodia, cambodian, bangkok, bkk, mae sai, burmese, thailand, manila, makati, philippines, dubai, jumeirah, pattaya, hong kong, kowloon, digital nomad]
+    prompts:
+      - "a busy street in a South-East Asian city in the daytime, travel video"
+      - "a backpacker video of a market, a temple or a border town"
+      - "scooters and tuk-tuks on a street in Asia"
+  club:
+    night: true
+    images: [night_city]
+    aliases: [clubbing, rave, nightlife]
+    hints: [club, nightlife, party, gogo, go go, go-go, bar, nana plaza, nana, thunderdome, gabber, hakken, tecktonik, jump, shuffle, dance, dancing, rave]
+    prompts:
+      - "a crowded nightclub with flashing lights and dancing people"
+      - "people dancing at a rave with strobe lights"
+      - "a go-go bar with neon lights at night"
+  city_lonely:
+    night: true
+    images: [lonely_2011, night_city]
+    aliases: [lonely, lonely_city]
+    hints: [balcony, rain, pouring, torrential, harbor, harbour, night view, marina, fairmont, star ferry, view]
+    prompts:
+      - "an empty city street at night with a few lights, lonely mood"
+      - "a city skyline at night seen from a balcony or a window"
+      - "rain falling on a wet street at night"
+  nature:
+    images: [nomad_travel]
+    aliases: [outdoors]
+    hints: [aquarium, fish, python, animal, beach, sea, river, mountain, jungle, cruise]
+    prompts:
+      - "a beach, the sea or a river landscape"
+      - "trees, mountains or a forest"
+      - "an animal or fish in an aquarium"
+  nostalgia_2012:
+    images: [lonely_2011, hustler_tech]
+    aliases: [nostalgia, retro_web, "2012"]
+    hints: [windows xp, mirc, soulseek, world of warcraft, warcraft, dead rising, michael jackson, bloomberg, dj toy, irc, tutorial, installation, "2009", "2010", "2011", "2012"]
+    prompts:
+      - "a 2000s computer screen with old software or a video game"
+      - "an old computer desktop with a chat window, a file sharing program or a forum page"
+  night_city:
+    night: true
+    images: [night_city]
+    aliases: [city_night, neon]
+    hints: [by night, night, nighttime, neon, kowloon]
+    prompts:
+      - "neon signs and street lights in a city at night"
+      - "a busy city street at night with traffic and shops"
+  hustler_tech:
+    images: [hustler_tech, nomad_travel]
+    aliases: [hustler, internet_money]
+    hints: [blackhat, black hat, seo, hustler, makecash, mirc, software, interview, loan shark, blackhatworld]
+    prompts:
+      - "a laptop or a computer screen with a forum, software or code"
+      - "a man talking to the camera in an interview"
+  cold_east:
+    images: [cold_east]
+    aliases: [winter]
+    hints: [siberia, russia, russian, winter, snow, soviet]
+    prompts:
+      - "a snowy street in winter"
+      - "a grey apartment block in Eastern Europe"
+  neon_rain_city:
+    # MC-33: no `hints` on purpose (until `shots tag --force` embeds its prompts, a name hint alone would
+    # auto-tag shots without CLIP agreeing). Tag by hand in the picker / `tg msg tag 12 neon_rain_city`.
+    night: true
+    images: [neon_rain_city, night_city]
+    aliases: [neon_rain, rain_neon, rainy_neon]
+    prompts:
+      - "a rainy street at night with neon signs reflected on the wet road"
+      - "people with umbrellas walking past glowing shop signs in the rain at night"
+  aero_nature:
+    # MC-33b: polished wallpaper look on purpose (Bliss / Frutiger Aero). No `hints` (same reason as neon_rain_city).
+    images: [aero_nature]
+    aliases: [aero, frutiger_aero, bliss]
+    prompts:
+      - "bright green hills under a deep blue sky, saturated colours"
+      - "turquoise water on a sunny tropical beach, glossy and clean"
+      - "a waterfall in a lush green forest with sunlight"
+  aero_city:
+    # MC-33b: clean, well-composed skylines in the same 2000s wallpaper look. No `hints`.
+    images: [aero_city]
+    aliases: [aero_skyline, frutiger_city]
+    prompts:
+      - "a clean city skyline with glass skyscrapers under a blue sky"
+      - "a city skyline at night with lights reflected in the water"
+      - "a lit-up bridge over a river in a big city"
+# prompts that absorb frames matching no vibe (title cards, talking heads, blur) so they stay `untagged`
+vibe_other_prompts:
+  - "a blurry low quality frame with nothing recognisable"
+  - "text or a title card on a plain background"
+  - "a close-up of a person's face talking"
+  - "a black screen or an almost black frame"

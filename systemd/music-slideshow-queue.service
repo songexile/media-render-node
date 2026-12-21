@@ -1,0 +1,13 @@
+[Unit]
+Description=music_slideshow always-ready queue refill
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/music_slideshow
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/music_slideshow/.venv/bin/python -m music_slideshow queue fill --at-nz-hour 3
+MemoryMax=3G
+CPUQuota=350%
+Nice=15
+NoNewPrivileges=true

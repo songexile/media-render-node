@@ -1,0 +1,14 @@
+# aero: Frutiger Aero / Windows XP Bliss-era wallpaper look (saturated nature + clean skylines).
+# Deliberately polished; clean images, no grade. Stretch-fit, no zoom or shake, cut every beat.
+description: Frutiger Aero wallpaper look (nature + city)
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [aero_nature, aero_city]

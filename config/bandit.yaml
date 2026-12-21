@@ -1,0 +1,18 @@
+# MC-27 bandit: which niche x format (and which look) to render / post next. Edit freely; no code changes.
+# Thompson sampling over Beta posteriors with time decay. Reward per post (0..1) =
+#   retention_weight * min(1, avg watch s / reel length s)      (fallback: avg watch s / watch_fallback_seconds)
+# + share_save_weight * min(1, ((shares + saves) / views) / share_save_full_rate)
+# Paused niches (config/themes.yaml `paused: true`) are never arms. Arms are not per song (song_id is logged).
+half_life_days: 17          # an observation's weight halves every 17 days
+cold_start_posts: 16        # until this many posts have a reward: forced round-robin (least-tried arm first)
+epsilon: 0.1                # after the cold start: this share of picks is a uniformly random arm
+prior: {alpha: 1.0, beta: 1.0}
+reward:
+  retention_weight: 0.85
+  share_save_weight: 0.15
+  share_save_full_rate: 0.05
+  watch_fallback_seconds: 15
+formats: [cuts, loop, longshot, build, split]
+looks: [none, valencia_xpro]
+min_clips: 8                # a niche needs this many approved tagged clips (minus paused footage) to be an arm
+seed: 27

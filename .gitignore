@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/out/
+/library/
+/media/*
+!/media/README.md
+!/media/clips/
+/media/clips/*
+!/media/clips/README.md
+audio/*.mp3
+audio/*.wav
+exported_videos/
+/data/

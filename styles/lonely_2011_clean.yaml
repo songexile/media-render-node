@@ -1,0 +1,14 @@
+# lonely_2011_clean: the user's lonely_2011 library images with NO colour grade (clean images).
+# Stretch-fit, no zoom or shake, cut every beat.
+description: lonely 2011 images, clean (no filter)
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [lonely_2011]

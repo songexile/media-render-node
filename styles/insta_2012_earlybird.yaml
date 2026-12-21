@@ -1,0 +1,20 @@
+# insta_2012_earlybird: 2011-2015 Instagram, Earlybird-ish. Same valencia_xpro colour preset as insta_2012
+# (the only grade preset in the engine), but heavier grain and a stronger vignette for a warmer, more
+# faded, burnt-edge phone look. Stretch-fit, no zoom / Ken Burns / shake, no captions, no text.
+description: 2012 Instagram look, Earlybird-ish (valencia_xpro + heavy grain + strong vignette)
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+cut_every: "2"
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [insta_2012]
+grade:
+  preset: valencia_xpro
+  grain: 10
+  vignette: 1.5

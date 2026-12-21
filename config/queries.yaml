@@ -1,0 +1,48 @@
+# Query templates per theme: subjects x places x era operators, plus "amateur" signals.
+# Generated queries are written to media/queries.txt (editable, one per line: `theme | query`).
+era_operators: ["before:2011", "before:2010", "before:2009"]
+amateur_signals: ["DSC0", "IMG_0", "my trip", "holiday pics", "site:blogspot.com", "site:photobucket.com", "travel review", "forum"]
+themes:
+  night_city:
+    subjects: ["night", "skytrain", "skyline night", "river night", "neon street", "long exposure"]
+    places: ["bangkok", "hong kong", "kuala lumpur", "saigon", "phnom penh", "osaka"]
+    explore: ["karaoke bar street", "night bus station crowd", "ferry pier lights", "street food stall night", "rooftop bar friends", "pedestrian bridge traffic", "arcade game centre", "rainy street taxi"]
+  nomad_travel:
+    subjects: ["scooters", "tuk tuk", "guesthouse", "night market", "internet cafe", "buddha statue", "monks"]
+    places: ["bangkok", "bali", "siem reap", "luang prabang", "vang vieng", "chiang mai"]
+    explore: ["backpackers bus window", "hostel dorm travellers", "full moon party beach", "street food vendor", "hill tribe trek group", "overnight sleeper train", "beach bungalow friends", "temple fair crowd"]
+  hustler_tech:
+    subjects: ["compaq laptop", "linksys router", "windows xp desktop", "crt monitor", "laptop on bed", "dell laptop"]
+    places: ["guesthouse", "hostel", "apartment", "bedroom"]
+    explore: ["typing on laptop dorm room", "lan party gaming", "counter strike lan friends", "webcam selfie desk", "messy desk two monitors", "msn messenger chat desktop", "student server cables", "electronics market stall"]
+  boy_racer:
+    subjects: ["s13 silvia", "s14 silvia", "gold wheels", "jdm car meet", "driveway car", "lowered car"]
+    places: ["new zealand", "australia", "japan", "car park"]
+    explore: ["street racing crowd carpark", "drift day spectators", "car stereo install boot", "sunday cruise lowered cars", "mates washing car driveway", "import car show", "petrol station night mates", "burnout crowd street"]
+  cold_east:
+    subjects: ["siberia", "post soviet apartment", "russian small town", "winter street", "khrushchevka"]
+    places: ["novosibirsk", "irkutsk", "omsk", "kazakhstan", "ukraine"]
+    explore: ["school kids winter courtyard", "marshrutka bus stop snow", "market babushka street", "dacha summer family", "tram winter city street", "kiosk night street", "football pitch courtyard kids", "train station platform winter"]
+  gym_aesthetic:
+    subjects: ["gym mirror selfie", "dark gym", "locker room", "bodybuilding", "deadlift", "nightclub", "club dance floor"]
+    places: ["golds gym", "bangkok", "bali", "dubai", "new zealand", "melbourne"]
+    explore: ["gym selfie blackberry", "iphone 4 mirror selfie gym", "crossfit box early morning", "bodybuilding forum progress pics", "myspace gym pics", "muay thai camp training", "hotel gym treadmill mirror", "rooftop pool party friends"]
+  neon_rain_city:
+    subjects: ["rainy neon street", "wet street night", "alley rain night", "umbrella crowd neon", "taxi rain night"]
+    places: ["tokyo", "hong kong", "osaka", "seoul", "taipei", "bangkok"]
+    explore: ["puddle reflection neon sign", "rain on bus window night", "convenience store rain night", "pachinko street rain", "night market rain umbrellas", "wet crosswalk flash photo"]
+  # MC-33b: polished 2000s desktop-wallpaper look (Frutiger Aero / Bliss) on purpose, not lo-fi snapshots.
+  aero_nature:
+    subjects: ["green hills blue sky wallpaper", "tropical beach desktop wallpaper", "waterfall forest HDR wallpaper", "turquoise lagoon wallpaper"]
+    places: ["1024x768", "1280x1024", "widescreen", "desktop background"]
+    explore: ["windows xp bliss style hills", "vista wallpaper nature", "sunny meadow desktop background", "palm beach lens flare wallpaper"]
+  aero_city:
+    subjects: ["city skyline night wallpaper", "skyscrapers blue sky reflection wallpaper", "bridge city lights HDR wallpaper", "glass towers wallpaper"]
+    places: ["1280x800", "1680x1050", "widescreen", "desktop background"]
+    explore: ["harbour skyline night wallpaper", "downtown towers blue sky wallpaper", "city lights river reflection wallpaper", "suspension bridge night wallpaper"]
+
+# `queries suggest` tuning (all optional; defaults live in discover/suggest.py)
+suggest:
+  explore_share: 0.4     # share of each round's budget reserved for EXPLORE queries (new niches with no keeps)
+  dead_penalty: 0.3      # score multiplier for proposals in the family of a query that returned 0 results
+  proven_boost: 0.5      # max score boost for proposals in the family of a proven query (keeps per search)

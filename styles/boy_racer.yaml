@@ -1,0 +1,22 @@
+# boy_racer: late-2000s car-meet look (JDM meets, car parks at night, drift days, driveways).
+description: late-2000s boy-racer / car-meet look
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+drop_cuts: half_beat   # half-beat cuts for the first bar after the start/drop, then plain beats
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [boy_racer]   # image-library tags this look draws from
+opener:
+  image_scale: 0.08
+  rank:
+    people: 0.8
+    motion: 1.2
+  penalise:
+    empty_skyline: 0.75
+    static: 0.8

@@ -1,0 +1,11 @@
+[Unit]
+Description=music_slideshow export-data backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/music_slideshow
+ExecStart=/bin/bash %h/music_slideshow/scripts/backup_export.sh
+MemoryMax=512M
+CPUQuota=100%
+Nice=15
+NoNewPrivileges=true

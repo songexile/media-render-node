@@ -1,0 +1,20 @@
+# insta_2012_lofi: 2011-2015 Instagram, Lo-fi phone feel. Same valencia_xpro colour preset as insta_2012
+# (the only grade preset in the engine), highest grain and a modest vignette: a softer, noisier
+# early-smartphone look. Stretch-fit, no zoom / Ken Burns / shake, no captions, no text.
+description: 2012 Instagram look, Lo-fi phone (valencia_xpro + high grain + modest vignette)
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+cut_every: "2"
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [insta_2012]
+grade:
+  preset: valencia_xpro
+  grain: 12
+  vignette: 1.2

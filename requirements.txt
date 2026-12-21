@@ -1,0 +1,15 @@
+moviepy>=2.0
+librosa
+numpy
+opencv-python
+rapidocr-onnxruntime==1.4.4   # overlay filter: bundled ONNX text detector + recogniser (CPU, no download)
+pillow
+requests
+google-search-results
+python-dotenv
+pyyaml
+tqdm
+pytest
+soundfile
+scipy
+tzdata

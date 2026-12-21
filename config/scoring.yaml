@@ -1,0 +1,189 @@
+# Thresholds for discover scoring. Rejections are logged so these can be tuned.
+model: ViT-B-32
+pretrained: laion2b_s34b_b79k
+taste_top_k: 2             # taste = mean of the top-k reference similarities
+theme_temperature: 100.0   # softmax sharpness over theme scores
+theme_min_prob: 0.25       # suggest every theme above this probability (max 2)
+near_duplicate_cosine: 0.95
+nsfw_prob: 0.8             # zero-shot prob above this => auto-reject
+watermark_prob: 1.01      # >1 disables auto-reject: old-web watermarks are authentic (user, 2026-11-23); score still recorded in flags
+modern_ui_prob: 0.7
+min_short_side: 150        # px; low-res is a feature
+# --- learned taste + triage (review). Tuned on 40 keeps / 3 manual rejects: the prior is what works at this
+# size; the learned model's weight grows with min(#keeps, #rejects) / full_model_labels.
+taste_prior:
+  center: 0.34             # reference-similarity (taste) at which the prior says 50% keep
+  scale: 0.05
+triage:
+  keep_min: 0.85           # p_keep >= this (and no junk flag >= junk_block) => auto_keep
+  reject_max: 0.10         # p_keep <= this => auto_reject
+  flag_reject_max_p: 0.60  # an auto-reject flag (junk/nsfw/ui) only rejects when p_keep is below this
+  junk_block: 0.5          # a junk/nsfw flag this high stops an image from being auto_keep
+  full_model_labels: 20    # learned model gets full weight at this many keeps AND rejects
+  l2: 1.0                  # ridge strength of the logistic regression
+  per_sheet: 12            # contact sheet size (4x3)
+
+# --- taste signals (user reviews 2026-11-23: people/street life/neon are the most interesting; skyline-only and
+# hardware-only shots are boring). Zero-shot groups below (people, device_only, empty_skyline) nudge p_keep by
+# weight x group probability. Conservative: they only move items between auto_keep and ask_user; the
+# auto_reject decision always uses the un-nudged p_keep. Set a weight to 0 to switch a signal off.
+taste_signals:
+  people_boost: 0.08
+  device_only_penalty: 0.06
+  empty_skyline_penalty: 0.06
+
+# --- junk classes (user taste notes): clipart/cartoons, manga/anime/book covers, maps, screenshots,
+# documents/text, logos, product renders, modern glossy stock photos. Each group is a zero-shot probability
+# stored in the candidate's `flags`. Auto-reject only at/above junk_reject_prob (conservative; >1 = flag only).
+# Tuned on real data: two maps the user kept score 1.0 on `map` (user notes say maps are junk), a Thai menu photo
+# the user kept scores 0.84 on `logo`, and modern_stock fires on 9/40 keepers, so it is report-only.
+junk_reject_prob:
+  clipart: 0.9
+  manga_cover: 0.9
+  map: 0.9
+  screenshot: 0.9
+  document: 0.9
+  logo: 0.9
+  product_render: 0.9
+  modern_stock: 1.01
+# zero-shot groups: probability mass on `positive` prompts vs all prompts
+zero_shot:
+  nsfw:
+    positive: ["a nude person", "a sexually explicit photo", "pornography"]
+    negative: ["a photo of a car", "a photo of a street at night", "a photo of a room", "a photo of people posing", "a photo of a city skyline", "a photo of a landscape", "a photo of a laptop", "an abstract image"]
+  watermark:
+    positive: ["a photo mostly covered by a big watermark or text overlay", "a stock photo with a large semi-transparent watermark"]
+    negative: ["a photo of a street", "a photo of a car", "a photo of a room", "a photo of a city at night", "a photo of people"]
+  modern_ui:
+    positive: ["a screenshot of a modern smartphone app", "a screenshot of a modern website interface"]
+    negative: ["a photograph of a real scene", "a photo of a street", "a photo of a car", "a photo of a laptop", "a screenshot of an old Windows XP desktop"]
+  clipart:
+    positive: [a clipart illustration, a cartoon drawing, a vector graphic illustration, a hand-drawn sketch or painting]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  manga_cover:
+    positive: [a manga or anime cover, an anime character illustration, a book cover with a title, a comic book page]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  map:
+    positive: [a map, a street map with labels, a diagram or chart]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  screenshot:
+    positive: [a screenshot of a computer screen, a screenshot of a website, a screenshot of software]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  document:
+    positive: [a scanned document with lots of text, a page of text, a text-heavy poster or slide]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  logo:
+    positive: [a company logo on a plain background, a brand logo, an icon or emblem]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  product_render:
+    positive: [a 3d product render on a white background, a product photo on a white background, a glossy advertisement render]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  modern_stock:
+    positive: [a glossy modern stock photo, an oversaturated HDR photo, a professional high-resolution commercial photograph]
+    negative: ["a snapshot taken with an old digital camera", "a photo of a street at night", "a photo of a car", "a photo of a city skyline", "a photo of a landscape", "a photo of people posing", "a photo of a room", "a photo of a laptop or computer", "a photo of a building"]
+  people:
+    positive: ["a photo of people on a street", "a snapshot of a person or a group of friends", "a traveller or backpacker with people around", "a person sitting at a laptop in a room", "a crowd in a market or nightlife street"]
+    negative: ["an empty street with nobody in it", "a photo of an empty building", "a photo of a computer on a desk with nobody around", "a landscape with no people", "a photo of a car with no people", "a photo of a city skyline"]
+  device_only:
+    positive: ["a close-up photo of only a laptop or computer with no surroundings", "a photo of computer hardware parts on their own", "a product shot of a phone or gadget"]
+    negative: ["a photo of a street at night", "a photo of people", "a person using a computer in a room", "a neon-lit street", "a photo of a car", "a photo of a landscape"]
+  empty_skyline:
+    positive: ["a photo of a city skyline with no people", "a photo of a tall building facade only", "an empty daytime cityscape"]
+    negative: ["a neon-lit street at night with people", "a photo of people on a street", "a photo of a car", "a person at a laptop in a room", "a photo of a market"]
+  neon:
+    positive: ["a neon-lit street at night", "glowing neon signs in a city at night", "colourful neon lights and a night crowd", "a night photo with bright neon reflections"]
+    negative: ["a photo taken in daylight", "an empty daytime cityscape", "a photo of a room", "a photo of a landscape", "a photo of a laptop or computer", "a photo of a car in daylight"]
+
+# --- taste scorer (MC-33, `music_slideshow/library/taste.py` + `taste_flow.py`; `python -m music_slideshow taste
+# train | score | report`). Learns from YOUR manual keeps vs manual rejects only (pending / unkept / auto decisions are
+# never labels; unreviewed clip moments are never negatives). p_keep = Platt-calibrated blend of a ridge logistic
+# model on CLIP embeddings and keep-vs-reject nearest neighbours. Review sheets are ordered best-first by p_keep;
+# pending items under hide_below are HIDDEN from official sheets (still pending on disk, flag `taste.hidden`;
+# `review-sheet --show-hidden` lists them, `--fresh --include-hidden` shows them). review-reply retrains it.
+# Thresholds `auto` = learned from held-out (k-fold) predictions: hide_below hides at most max_false_hide of the
+# keeps; auto_keep_above needs auto_keep_precision on >= auto_keep_min_items. Held-out numbers: `taste report`.
+taste:
+  enabled: true
+  l2: 10.0                 # ridge strength (held-out AUC: 1.0 -> 0.80, 10 -> 0.83 logistic alone)
+  knn_k: 10                # neighbours per side for the keep-vs-reject similarity
+  blend: 0.5               # 0 = logistic only, 1 = neighbours only
+  folds: 5
+  seed: 33
+  max_false_hide: 0.02     # hide threshold: at most 2 % of held-out keeps would have been hidden
+  hide_below: auto         # or a number, e.g. 0.10 (0 = hide nothing)
+  hide_min_theme_keeps: 10 # no hiding for a theme with fewer own keeps (a new niche: the model has not seen it)
+  auto_keep: false         # NEVER on unless the user says so; then p_keep >= auto_keep_above is kept automatically
+  auto_keep_above: auto    # (label_source auto: never a training label)
+  auto_keep_precision: 0.95
+  auto_keep_min_items: 10
+  clip_knn_k: 3            # clip moments: top-k cosine to your approved clips
+  clip_blend: 0.5          # clip p_keep = (1-b)*image scorer + b*similarity to approved clips
+
+# --- discover fetch (MC-31, `music_slideshow/discover/fetch.py`): searches run concurrently and each query's
+# downloads start as soon as its results return; keep / dup / store decisions stay in source order.
+# Downloads are I/O-bound (threads wait on sockets), so 16 fits render-node (4 cores / 3.8 GB): each worker holds one
+# image at a time (<= 15 MB raw + one decode). Clamped to 1..24 in code; `discover --download-workers N` overrides.
+# CLIP and overlay process counts are separate and unchanged.
+discover:
+  download_workers: 16     # was 8 before MC-31
+  search_workers: 10       # SerpAPI calls in flight at once (max_searches is still the hard cap); clamped 1..16
+  host_fail_limit: 3       # N consecutive source-order failures of one host -> its later URLs are skipped
+                           # (counted as skipped_host); 0 = off
+
+# --- overlay filter (MC-30, `music_slideshow/discover/overlay.py`): baked-in captions / text, site watermarks,
+# signatures and credit lines, camera / phone LCD UI, poster / album typography. CPU text detector + recogniser
+# (ONNX models bundled in the rapidocr-onnxruntime wheel), no CLIP. discover runs it on newly scored pending
+# images; `overlay-scan` runs it offline (report only unless --apply). score = max of three channels (0..1):
+#   drop (score >= drop)   -> status auto_rejected, reason overlay_site_mark | overlay_camera_ui | overlay_text;
+#                             hidden from official sheets
+#   flagged (>= flag)      -> stays pending and on the sheets, marked TEXT?
+#   keep                   -> unchanged
+# Raise `drop` (or lower a channel score below it) for fewer drops; lower `flag` to mark more. Tuned on the
+# lonely_2011 pre-2013 human pass (29 drops / 389 keeps): see out/overlay_filter/OVERLAY_REPORT.txt.
+overlay:
+  enabled: true
+  workers: 2               # processes during discover (CLIP stays loaded there); overlay-scan defaults to 4
+  det_side: 640            # long side (px) fed to the text detector; higher = finds smaller text, slower
+  rec_boxes: 10            # read at most this many (largest) text lines per image
+  min_conf: 0.8            # recogniser confidence for a text line to count as evidence
+  drop: 0.8                # score >= drop -> drop
+  flag: 0.45               # score >= flag -> flagged
+  site_mark_score: 0.3     # a web domain / URL (KenRockwell.com, ...blogspot.com). User 2026-12-01 "watermarks are fine": 0.3 < flag -> kept, no badge (was 0.85 = drop)
+  credit_score: 0.3        # (c) / all rights reserved / photography / e-mail credit lines: kept, no badge (was 0.6 = flag)
+  ui_full_points: 3.0      # camera_ui = UI points / this; EV, f-number, shutter, ISO value, file no. = 1 each,
+                           # screen words (BACK/NEXT, Picture Quality...) 0.75, MENU/DISP buttons 0.15, MP/date/time 0.25
+  text_band: 0.22          # top / bottom band (fraction of the height) where captions and titles live
+  text_band_letters_drop: 40   # letters of readable non-brand text in the bands for a drop
+  text_area_drop: 0.25         # or readable text covering this much of the image (posters, documents)
+  text_band_letters_flag: 12   # flag: a shorter caption / signature in the bands
+  text_letters_flag: 24        # flag: this many readable letters anywhere (also shop signs: flag only)
+  text_height_flag: 0.06       # flag: one large typography line (line height / image height)
+  text_drop_score: 0.9
+  text_flag_score: 0.6
+
+# --- per-theme overrides (user, 2026-11-27): gym_aesthetic is shirtless by nature, and the global nsfw prompts
+# ("a nude person") score shirtless bodybuilders 0.85-0.99. For gym_aesthetic ONLY, the nsfw group is replaced by
+# a tighter actual-nudity / explicit / porn check whose negatives include shirtless gym, bodybuilder and fitness-model
+# photos. Same 0.8 threshold; flags are recomputed with these prompts (old nsfw scores are not reused). Every other
+# theme keeps the global nsfw prompts above; junk / modern_ui / watermark vetoes are unchanged for all themes.
+# Used by `library rank-exemplars` (theme = --theme or the first --tag). discover itself still uses the global rule.
+theme_overrides:
+  gym_aesthetic:
+    nsfw_prob: 0.8
+    zero_shot:
+      nsfw:
+        positive: ["a photo of a fully naked person with exposed genitals", "a sexually explicit photo of people having sex", "pornography", "a topless woman with bare breasts", "a nude photo"]
+        negative: ["a photo of a car", "a photo of a street at night", "a photo of a room", "a photo of people posing", "a photo of a city skyline", "a photo of a landscape", "a photo of a laptop", "an abstract image", "a shirtless bodybuilder posing", "a shirtless man taking a gym mirror selfie", "a muscular fitness model with no shirt", "a bodybuilding competition on stage", "a man in shorts with a bare chest at the gym", "a woman fitness model in a sports bra", "shirtless men at the beach or a party", "a man flexing his muscles"]
+
+# --- clip library (`library clips scan`): zero-shot SETTING of a video clip, one probability per label
+# (softmax over every prompt below, summed per label). Separate from `zero_shot` so image flag groups are
+# unchanged. People / neon / empty_skyline for clips reuse the `zero_shot` groups above.
+clips:
+  settings:
+    alley: ["a narrow dark alley between buildings", "a back alley at night with wires and bins"]
+    chungking_mansions: ["the crowded entrance of Chungking Mansions in Hong Kong", "a busy multi-ethnic market arcade with shops and signs"]
+    pattaya_nightlife: ["a neon-lit nightlife strip in Pattaya, Thailand", "a Walking Street bar scene at night with neon signs and crowds"]
+    hong_kong_back_street: ["a Hong Kong back street with hanging signs and old tenement buildings", "a narrow Hong Kong street with neon signs and tall dense buildings"]
+    gym: ["a gym with weights and people training", "a fitness gym interior with barbells and machines"]
+    nomad_travel: ["a digital nomad working on a laptop in a cafe or hostel", "a backpacker travelling with a bag at an airport or train station"]
+    traffic_street: ["a busy street with cars, scooters and traffic", "a road with motorbikes and taxis driving past"]

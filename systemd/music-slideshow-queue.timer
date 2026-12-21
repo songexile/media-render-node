@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly music_slideshow queue refill (03:00 Pacific/Auckland)
+
+[Timer]
+OnCalendar=*-*-* 14,15:00:00 UTC
+Persistent=true
+Unit=music-slideshow-queue.service
+
+[Install]
+WantedBy=timers.target

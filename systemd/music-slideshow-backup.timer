@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily music_slideshow export-data backup
+
+[Timer]
+OnCalendar=*-*-* 15:30:00 UTC
+Persistent=true
+Unit=music-slideshow-backup.service
+
+[Install]
+WantedBy=timers.target

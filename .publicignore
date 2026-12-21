@@ -1,0 +1,49 @@
+# Paths left out of the public snapshot (scripts/make_public_snapshot.sh).
+# The private repo keeps every one of these.
+
+# Agent / operator notes
+AGENTS.md
+PLAYBOOK.md
+CLAUDE.md
+BRIEF.md
+PROGRESS.md
+QUESTIONS.md
+docs/AGENT_INTERNALS.md
+docs/picks_log.md
+docs/IDEAS.md
+docs/ROADMAP_v2.md
+docs/SONGS.md
+docs/IG_API_SETUP.md
+
+# Personal promo / posting layer
+music_slideshow/ig_insights.py
+music_slideshow/telegram_io.py
+music_slideshow/songs.py
+music_slideshow/songs_web.py
+music_slideshow/cli_songs.py
+integrations/
+projects/
+references/
+config/songs.yaml
+
+# Legacy tkinter scraper
+music_slideshow/scraper/
+
+# Tests that import stripped modules or personal fixtures
+tests/test_telegram_io.py
+tests/test_ig_insights.py
+tests/test_songs1.py
+tests/test_songs2.py
+tests/test_discover.py
+tests/test_fetch_concurrent.py
+tests/test_fetch_pipeline.py
+tests/test_mc33_discover.py
+tests/test_mc33b_aero.py
+tests/test_suggest.py
+tests/test_tbs_timing.py
+tests/test_overlay_filter.py
+tests/test_public_snapshot.py
+tests/fixtures/serpapi_night_bangkok.json
+
+# Snapshot templates (installed as README / docs)
+public/

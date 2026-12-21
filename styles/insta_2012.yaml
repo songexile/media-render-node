@@ -1,0 +1,19 @@
+# insta_2012: 2011–2015 Instagram look. Warm Valencia / X-Pro II colour, faded blacks,
+# modest vignette, light grain. Stretch-fit, no zoom or shake, cut every beat.
+# Square-on-black is not used here; any pad-to-black fit stays behind an explicit flag.
+description: 2012 Instagram look (warm Valencia / X-Pro II)
+fit: stretch
+motion: none
+captions: false
+cut_mode: beats
+hook:
+  text_style: big    # only matters when YOU supply hook text; a style never writes text
+loudness:
+  target_lufs: -14
+  intro_lufs: -17
+  true_peak_db: -1
+themes: [insta_2012]
+grade:
+  preset: valencia_xpro
+  grain: 6
+  vignette: 1
