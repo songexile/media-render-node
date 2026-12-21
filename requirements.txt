@@ -1,4 +1,4 @@
-moviepy>=2.0
+moviepy>=2.2.1
 librosa
 numpy
 opencv-python
